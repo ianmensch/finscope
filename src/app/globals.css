@@ -128,3 +128,41 @@
     @apply font-sans;
   }
 }
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Price flash animation */
+@keyframes flash-green {
+  0%, 100% { color: inherit; }
+  50% { color: #22c55e; }
+}
+
+@keyframes flash-red {
+  0%, 100% { color: inherit; }
+  50% { color: #ef4444; }
+}
+
+.flash-up {
+  animation: flash-green 0.5s ease-out;
+}
+
+.flash-down {
+  animation: flash-red 0.5s ease-out;
+}
