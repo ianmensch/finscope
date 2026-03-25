@@ -1,49 +1,29 @@
-'use client';
+"use client";
 
-import { useEffect, useState, useCallback } from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { RefreshCw } from 'lucide-react';
-import { fetchCryptoNews, type NewsItem } from '@/lib/api/news';
-import { NewsCard } from './NewsCard';
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Button } from "@/components/ui/button";
+import { RefreshCw } from "lucide-react";
+import { useNewsFeed, type NewsFilter } from "@/hooks/useNewsFeed";
+import { NewsCard } from "./NewsCard";
+
+const FILTERS: NewsFilter[] = ["hot", "rising", "bullish", "bearish"];
 
 export function NewsFeed() {
-  const [news, setNews] = useState<NewsItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<'hot' | 'rising' | 'bullish' | 'bearish'>('hot');
-
-  const loadNews = useCallback(async () => {
-    setLoading(true);
-    try {
-      const items = await fetchCryptoNews(filter);
-      setNews(items);
-    } catch {
-      // Keep existing news on error
-    } finally {
-      setLoading(false);
-    }
-  }, [filter]);
-
-  useEffect(() => {
-    loadNews();
-    const interval = setInterval(loadNews, 120_000); // Refresh every 2 min
-    return () => clearInterval(interval);
-  }, [loadNews]);
+  const { news, loading, filter, setFilter, refresh } = useNewsFeed();
 
   return (
     <Card className="h-full flex flex-col overflow-hidden">
       <CardHeader className="py-3 px-4 flex-row items-center justify-between space-y-0">
         <CardTitle className="text-sm font-medium">News Feed</CardTitle>
         <div className="flex items-center gap-1.5">
-          {(['hot', 'rising', 'bullish', 'bearish'] as const).map((f) => (
+          {FILTERS.map((f) => (
             <button
               key={f}
               className={`px-2 py-0.5 text-xs rounded transition-colors ${
                 filter === f
-                  ? 'bg-primary/20 text-primary'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? "bg-primary/20 text-primary"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
               onClick={() => setFilter(f)}
             >
@@ -54,10 +34,12 @@ export function NewsFeed() {
             variant="ghost"
             size="icon"
             className="h-6 w-6"
-            onClick={loadNews}
+            onClick={refresh}
             disabled={loading}
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+            />
           </Button>
         </div>
       </CardHeader>

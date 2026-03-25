@@ -1,28 +1,20 @@
-'use client';
+"use client";
 
-import { useMemo } from 'react';
-import { useMarketStore } from '@/store/marketStore';
-import { useChartStore } from '@/store/chartStore';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Input } from '@/components/ui/input';
-import { Search } from 'lucide-react';
-import { formatCurrency, formatCompact } from '@/lib/utils/format';
-import { toBinancePair } from '@/lib/api/coingecko';
+import { useMarketStore } from "@/store/marketStore";
+import { useChartStore } from "@/store/chartStore";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
+import { formatCurrency } from "@/lib/utils/format";
+import { toBinancePair } from "@/lib/api/coingecko";
+import { useTickerFilter } from "@/hooks/useTickerFilter";
 
 export function TickerList() {
   const { coins, searchQuery, setSearchQuery } = useMarketStore();
   const { setSymbol } = useChartStore();
 
-  const filtered = useMemo(() => {
-    if (!searchQuery) return coins.slice(0, 50);
-    const q = searchQuery.toLowerCase();
-    return coins.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.symbol.toLowerCase().includes(q)
-    );
-  }, [coins, searchQuery]);
+  const filtered = useTickerFilter(coins, searchQuery);
 
   return (
     <Card className="h-full flex flex-col overflow-hidden">
@@ -63,8 +55,12 @@ export function TickerList() {
                     loading="lazy"
                   />
                   <div className="min-w-0">
-                    <div className="text-xs font-medium truncate">{coin.symbol.toUpperCase()}</div>
-                    <div className="text-[10px] text-muted-foreground truncate">{coin.name}</div>
+                    <div className="text-xs font-medium truncate">
+                      {coin.symbol.toUpperCase()}
+                    </div>
+                    <div className="text-[10px] text-muted-foreground truncate">
+                      {coin.name}
+                    </div>
                   </div>
                 </div>
                 <span className="text-xs font-mono text-right w-20">
@@ -73,11 +69,11 @@ export function TickerList() {
                 <span
                   className={`text-xs font-mono text-right w-16 ${
                     coin.price_change_percentage_24h >= 0
-                      ? 'text-emerald-500'
-                      : 'text-red-500'
+                      ? "text-emerald-500"
+                      : "text-red-500"
                   }`}
                 >
-                  {coin.price_change_percentage_24h >= 0 ? '+' : ''}
+                  {coin.price_change_percentage_24h >= 0 ? "+" : ""}
                   {coin.price_change_percentage_24h?.toFixed(1)}%
                 </span>
               </button>

@@ -1,24 +1,16 @@
-'use client';
+"use client";
 
-import { useMarketStore } from '@/store/marketStore';
-import { Card, CardContent } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
-import { TrendingUp, TrendingDown, DollarSign, BarChart3 } from 'lucide-react';
-import { formatCompact } from '@/lib/utils/format';
-import { formatPercent } from '@/lib/math/precision';
+import { useMarketStore } from "@/store/marketStore";
+import { Card, CardContent } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { TrendingUp, TrendingDown, DollarSign, BarChart3 } from "lucide-react";
+import { formatCompact } from "@/lib/utils/format";
+import { formatPercent } from "@/lib/math/precision";
+import { useMarketStats } from "@/hooks/useMarketStats";
 
 export function MarketOverview() {
   const { globalData, coins, isLoading } = useMarketStore();
-
-  const gainers = [...coins]
-    .filter((c) => c.price_change_percentage_24h > 0)
-    .sort((a, b) => b.price_change_percentage_24h - a.price_change_percentage_24h)
-    .slice(0, 3);
-
-  const losers = [...coins]
-    .filter((c) => c.price_change_percentage_24h < 0)
-    .sort((a, b) => a.price_change_percentage_24h - b.price_change_percentage_24h)
-    .slice(0, 3);
+  const { gainers, losers } = useMarketStats(coins);
 
   if (isLoading && !globalData) {
     return (
@@ -45,14 +37,14 @@ export function MarketOverview() {
             <span className="text-xs">Total Market Cap</span>
           </div>
           <div className="text-lg font-bold">
-            {globalData ? formatCompact(globalData.total_market_cap.usd) : '--'}
+            {globalData ? formatCompact(globalData.total_market_cap.usd) : "--"}
           </div>
           {globalData && (
             <span
               className={`text-xs ${
                 globalData.market_cap_change_percentage_24h_usd >= 0
-                  ? 'text-emerald-500'
-                  : 'text-red-500'
+                  ? "text-emerald-500"
+                  : "text-red-500"
               }`}
             >
               {formatPercent(globalData.market_cap_change_percentage_24h_usd)}
@@ -68,10 +60,12 @@ export function MarketOverview() {
             <span className="text-xs">24h Volume</span>
           </div>
           <div className="text-lg font-bold">
-            {globalData ? formatCompact(globalData.total_volume.usd) : '--'}
+            {globalData ? formatCompact(globalData.total_volume.usd) : "--"}
           </div>
           <span className="text-xs text-muted-foreground">
-            {globalData ? `${globalData.active_cryptocurrencies.toLocaleString()} coins` : ''}
+            {globalData
+              ? `${globalData.active_cryptocurrencies.toLocaleString()} coins`
+              : ""}
           </span>
         </CardContent>
       </Card>
@@ -84,7 +78,10 @@ export function MarketOverview() {
           </div>
           <div className="space-y-1">
             {gainers.map((c) => (
-              <div key={c.id} className="flex items-center justify-between text-xs">
+              <div
+                key={c.id}
+                className="flex items-center justify-between text-xs"
+              >
                 <span className="font-medium">{c.symbol.toUpperCase()}</span>
                 <span className="text-emerald-500 font-mono">
                   +{c.price_change_percentage_24h.toFixed(1)}%
@@ -106,7 +103,10 @@ export function MarketOverview() {
           </div>
           <div className="space-y-1">
             {losers.map((c) => (
-              <div key={c.id} className="flex items-center justify-between text-xs">
+              <div
+                key={c.id}
+                className="flex items-center justify-between text-xs"
+              >
                 <span className="font-medium">{c.symbol.toUpperCase()}</span>
                 <span className="text-red-500 font-mono">
                   {c.price_change_percentage_24h.toFixed(1)}%
