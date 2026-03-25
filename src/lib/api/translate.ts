@@ -4,11 +4,12 @@
  */
 export async function translateText(
   text: string,
-  targetLang: string = 'ko',
-  sourceLang: string = 'auto'
+  targetLang: string = "ko",
+  sourceLang: string = "auto",
 ): Promise<string> {
   try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+    const baseUrl = process.env.NEXT_PUBLIC_TRANSLATE_BASE_URL;
+    const url = `${baseUrl}/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
 
     const response = await fetch(url);
 
@@ -23,7 +24,7 @@ export async function translateText(
       return data[0]
         .filter((segment: unknown[]) => segment && segment[0])
         .map((segment: unknown[]) => segment[0] as string)
-        .join('');
+        .join("");
     }
 
     return text;

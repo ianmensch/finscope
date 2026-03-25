@@ -5,7 +5,7 @@ export interface NewsItem {
   source: string;
   publishedAt: string;
   currencies?: { code: string; title: string }[];
-  kind: 'news' | 'media';
+  kind: "news" | "media";
   domain: string;
 }
 
@@ -22,15 +22,21 @@ interface CryptoPanicResponse {
   }[];
 }
 
-const CRYPTOPANIC_BASE = 'https://cryptopanic.com/api/free/v1';
+const CRYPTOPANIC_BASE = process.env.NEXT_PUBLIC_CRYPTOPANIC_BASE_URL;
 
 /**
  * Fetch latest crypto news from CryptoPanic (free API).
  * Note: Free tier has limited requests. Falls back to mock data if unavailable.
  */
 export async function fetchCryptoNews(
-  filter: 'rising' | 'hot' | 'bullish' | 'bearish' | 'important' | 'lol' = 'hot',
-  currencies?: string
+  filter:
+    | "rising"
+    | "hot"
+    | "bullish"
+    | "bearish"
+    | "important"
+    | "lol" = "hot",
+  currencies?: string,
 ): Promise<NewsItem[]> {
   try {
     let url = `${CRYPTOPANIC_BASE}/posts/?auth_token=free&filter=${filter}&public=true`;
@@ -53,7 +59,7 @@ export async function fetchCryptoNews(
       source: item.source.title,
       publishedAt: item.published_at,
       currencies: item.currencies,
-      kind: item.kind as 'news' | 'media',
+      kind: item.kind as "news" | "media",
       domain: item.source.domain,
     }));
   } catch {
@@ -65,79 +71,80 @@ function getMockNews(): NewsItem[] {
   const now = Date.now();
   return [
     {
-      id: '1',
-      title: 'Bitcoin Surges Past Key Resistance Level as Institutional Interest Grows',
-      url: '#',
-      source: 'CoinDesk',
+      id: "1",
+      title:
+        "Bitcoin Surges Past Key Resistance Level as Institutional Interest Grows",
+      url: "#",
+      source: "CoinDesk",
       publishedAt: new Date(now - 3600000).toISOString(),
-      currencies: [{ code: 'BTC', title: 'Bitcoin' }],
-      kind: 'news',
-      domain: 'coindesk.com',
+      currencies: [{ code: "BTC", title: "Bitcoin" }],
+      kind: "news",
+      domain: "coindesk.com",
     },
     {
-      id: '2',
-      title: 'Ethereum Layer 2 Solutions See Record Transaction Volume',
-      url: '#',
-      source: 'The Block',
+      id: "2",
+      title: "Ethereum Layer 2 Solutions See Record Transaction Volume",
+      url: "#",
+      source: "The Block",
       publishedAt: new Date(now - 7200000).toISOString(),
-      currencies: [{ code: 'ETH', title: 'Ethereum' }],
-      kind: 'news',
-      domain: 'theblock.co',
+      currencies: [{ code: "ETH", title: "Ethereum" }],
+      kind: "news",
+      domain: "theblock.co",
     },
     {
-      id: '3',
-      title: 'DeFi Total Value Locked Reaches New All-Time High',
-      url: '#',
-      source: 'DeFi Pulse',
+      id: "3",
+      title: "DeFi Total Value Locked Reaches New All-Time High",
+      url: "#",
+      source: "DeFi Pulse",
       publishedAt: new Date(now - 10800000).toISOString(),
-      kind: 'news',
-      domain: 'defipulse.com',
+      kind: "news",
+      domain: "defipulse.com",
     },
     {
-      id: '4',
-      title: 'Major Exchange Announces Support for New Token Standards',
-      url: '#',
-      source: 'CryptoSlate',
+      id: "4",
+      title: "Major Exchange Announces Support for New Token Standards",
+      url: "#",
+      source: "CryptoSlate",
       publishedAt: new Date(now - 14400000).toISOString(),
-      kind: 'news',
-      domain: 'cryptoslate.com',
+      kind: "news",
+      domain: "cryptoslate.com",
     },
     {
-      id: '5',
-      title: 'Regulatory Framework for Digital Assets Takes Shape in Asia',
-      url: '#',
-      source: 'Bloomberg',
+      id: "5",
+      title: "Regulatory Framework for Digital Assets Takes Shape in Asia",
+      url: "#",
+      source: "Bloomberg",
       publishedAt: new Date(now - 18000000).toISOString(),
-      kind: 'news',
-      domain: 'bloomberg.com',
+      kind: "news",
+      domain: "bloomberg.com",
     },
     {
-      id: '6',
-      title: 'NFT Market Shows Signs of Recovery with Rising Floor Prices',
-      url: '#',
-      source: 'NFT Now',
+      id: "6",
+      title: "NFT Market Shows Signs of Recovery with Rising Floor Prices",
+      url: "#",
+      source: "NFT Now",
       publishedAt: new Date(now - 21600000).toISOString(),
-      kind: 'news',
-      domain: 'nftnow.com',
+      kind: "news",
+      domain: "nftnow.com",
     },
     {
-      id: '7',
-      title: 'Solana Ecosystem Attracts New Wave of Developer Activity',
-      url: '#',
-      source: 'Decrypt',
+      id: "7",
+      title: "Solana Ecosystem Attracts New Wave of Developer Activity",
+      url: "#",
+      source: "Decrypt",
       publishedAt: new Date(now - 25200000).toISOString(),
-      currencies: [{ code: 'SOL', title: 'Solana' }],
-      kind: 'news',
-      domain: 'decrypt.co',
+      currencies: [{ code: "SOL", title: "Solana" }],
+      kind: "news",
+      domain: "decrypt.co",
     },
     {
-      id: '8',
-      title: 'Central Bank Digital Currency Pilots Expand Across Europe',
-      url: '#',
-      source: 'Reuters',
+      id: "8",
+      title: "Central Bank Digital Currency Pilots Expand Across Europe",
+      url: "#",
+      source: "Reuters",
       publishedAt: new Date(now - 28800000).toISOString(),
-      kind: 'news',
-      domain: 'reuters.com',
+      kind: "news",
+      domain: "reuters.com",
     },
   ];
 }

@@ -1,4 +1,4 @@
-import type { OHLCV, Timeframe, BINANCE_INTERVALS } from '@/types/chart';
+import type { OHLCV, Timeframe, BINANCE_INTERVALS } from "@/types/chart";
 
 type CandleHandler = (candle: OHLCV) => void;
 
@@ -8,7 +8,7 @@ interface Subscription {
   handler: CandleHandler;
 }
 
-const BINANCE_WS_BASE = 'wss://stream.binance.com:9443/ws';
+const BINANCE_WS_BASE = process.env.NEXT_PUBLIC_BINANCE_WS_BASE_URL;
 
 export class BinanceSocket {
   private ws: WebSocket | null = null;
@@ -30,7 +30,11 @@ export class BinanceSocket {
     return `${symbol}_${timeframe}`;
   }
 
-  subscribe(symbol: string, timeframe: Timeframe, handler: CandleHandler): () => void {
+  subscribe(
+    symbol: string,
+    timeframe: Timeframe,
+    handler: CandleHandler,
+  ): () => void {
     const key = this.getSubKey(symbol, timeframe);
     this.subscriptions.set(key, { symbol, timeframe, handler });
     this.reconnect();
@@ -47,11 +51,12 @@ export class BinanceSocket {
 
   private buildUrl(): string {
     const streams = Array.from(this.subscriptions.values()).map((sub) =>
-      this.getStreamName(sub.symbol, sub.timeframe)
+      this.getStreamName(sub.symbol, sub.timeframe),
     );
-    if (streams.length === 0) return '';
+    if (streams.length === 0) return "";
     if (streams.length === 1) return `${BINANCE_WS_BASE}/${streams[0]}`;
-    return `wss://stream.binance.com:9443/stream?streams=${streams.join('/')}`;
+    const wsBase = BINANCE_WS_BASE.replace(/\/ws$/, "");
+    return `${wsBase}/stream?streams=${streams.join("/")}`;
   }
 
   private connect() {
@@ -73,7 +78,7 @@ export class BinanceSocket {
         // Single stream format: { e: "kline", ... }
         const data = raw.data || raw;
 
-        if (data.e === 'kline') {
+        if (data.e === "kline") {
           const k = data.k;
           const symbol = data.s;
           const interval = k.i as Timeframe;
@@ -144,7 +149,9 @@ export class BinanceSocket {
 // Singleton instance
 let instance: BinanceSocket | null = null;
 
-export function getBinanceSocket(onConnectionChange?: (connected: boolean) => void): BinanceSocket {
+export function getBinanceSocket(
+  onConnectionChange?: (connected: boolean) => void,
+): BinanceSocket {
   if (!instance) {
     instance = new BinanceSocket(onConnectionChange);
   }
