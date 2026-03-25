@@ -22,7 +22,6 @@ import { useIndicators } from "@/hooks/useIndicator";
 import { useCandleLoader } from "@/hooks/useCandleLoader";
 import { usePriceDisplay } from "@/hooks/usePriceDisplay";
 import { evaluateSignals } from "@/lib/indicators/signals";
-import type { IndicatorSeries } from "@/types/indicator";
 import { Card } from "@/components/ui/card";
 import { ChartToolbar } from "./ChartToolbar";
 import { formatPrice, formatVolume } from "@/lib/math/precision";
@@ -134,13 +133,16 @@ export function CandlestickChart() {
       }
     });
 
+    const indicatorRefs = indicatorSeriesRefs.current;
+
     return () => {
       resizeObserver.disconnect();
       chart.remove();
       chartRef.current = null;
       candleSeriesRef.current = null;
       volumeSeriesRef.current = null;
-      indicatorSeriesRefs.current.clear();
+      markersPluginRef.current = null; // must clear — disposed series, setMarkers() throws "Object is disposed"
+      indicatorRefs.clear();
     };
   }, [loadOlderCandles]);
 

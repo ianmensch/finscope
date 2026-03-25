@@ -43,7 +43,11 @@ export function useCandleLoader({
   fetchHistorical = fetchHistoricalCandles,
   fetchOlder = fetchOlderCandles,
 }: UseCandleLoaderParams): UseCandleLoaderResult {
-  const { setCandles, prependCandles, setLoading } = useChartStore();
+  // Selector per action — actions are stable refs in Zustand, but using full store
+  // subscription (no selector) would re-render this hook on every candles update.
+  const setCandles = useChartStore((s) => s.setCandles);
+  const prependCandles = useChartStore((s) => s.prependCandles);
+  const setLoading = useChartStore((s) => s.setLoading);
   const isLoadingMoreRef = useRef(false);
 
   // Load initial candles whenever symbol/timeframe changes
