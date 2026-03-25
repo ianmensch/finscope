@@ -16,14 +16,12 @@
 
 ## 미리보기
 
-> 스크린샷은 `public/screenshots/` 디렉토리에 아래 파일명으로 추가하면 자동 표시됩니다.
+|           커스터마이즈 워크스페이스            |        캔들스틱 차트 + 보조지표        |
+| :--------------------------------------------: | :------------------------------------: |
+| ![workspace](public/screenshots/workspace.gif) | ![chart](public/screenshots/chart.png) |
 
-| 커스터마이즈 워크스페이스 | 캔들스틱 차트 + 보조지표 |
-|:---:|:---:|
-| ![workspace](public/screenshots/workspace.gif) | ![chart](public/screenshots/chart.gif) |
-
-| 시장 트리맵 | 대시보드 |
-|:---:|:---:|
+|                시장 트리맵                 |                    대시보드                    |
+| :----------------------------------------: | :--------------------------------------------: |
 | ![treemap](public/screenshots/treemap.png) | ![dashboard](public/screenshots/dashboard.png) |
 
 ---
@@ -42,23 +40,27 @@ FinScope는 암호화폐 트레이더와 시장 분석가를 위한 **실시간 
 ## 주요 기능
 
 ### 실시간 차트 분석
+
 - Binance WebSocket 연동 캔들스틱 (OHLCV) 실시간 업데이트
 - 여러 타임프레임 지원 (1m, 5m, 15m, 1h, 4h, 1D 등)
 - 기술적 보조지표 5종 — 파라미터(기간, 색상, 표준편차) 개별 설정 가능
 - 자동 매수/매도 시그널 마커 차트 위에 표시
 
 ### 커스터마이즈 워크스페이스
+
 - 32컬럼 그리드 기반 드래그앤드롭 레이아웃 편집
 - **트레이딩 / 오버뷰 / 어낼리시스** 3가지 프리셋 레이아웃
 - 위젯 추가·제거·크기조정 인터랙션
 - localStorage 자동 저장 — 새로고침 후에도 레이아웃 유지
 
 ### 시장 데이터 시각화
+
 - 카테고리별 시가총액 분포 **트리맵** (ECharts)
 - 스파크라인 포함 **실시간 티커 리스트** (가격, 24h 변동, 거래량)
 - 글로벌 마켓 통계 (총 시가총액, BTC 도미넌스, 24h 거래량)
 
 ### 뉴스 피드
+
 - 실시간 암호화폐 뉴스 통합
 - 다국어 번역 지원
 
@@ -68,37 +70,37 @@ FinScope는 암호화폐 트레이더와 시장 분석가를 위한 **실시간 
 
 ### 프레임워크 & 언어
 
-| 기술 | 버전 | 역할 |
-|------|------|------|
-| [Next.js](https://nextjs.org) | 16.2 | 풀스택 프레임워크 (App Router) |
-| [React](https://react.dev) | 19.2 | UI 렌더링 |
-| [TypeScript](https://www.typescriptlang.org) | 5 | 정적 타입 시스템 |
+| 기술                                         | 버전 | 역할                           |
+| -------------------------------------------- | ---- | ------------------------------ |
+| [Next.js](https://nextjs.org)                | 16.2 | 풀스택 프레임워크 (App Router) |
+| [React](https://react.dev)                   | 19.2 | UI 렌더링                      |
+| [TypeScript](https://www.typescriptlang.org) | 5    | 정적 타입 시스템               |
 
 ### UI & 스타일링
 
-| 기술 | 버전 | 역할 |
-|------|------|------|
-| [Tailwind CSS](https://tailwindcss.com) | 4.0 | 유틸리티 기반 스타일링 |
-| [shadcn/ui](https://ui.shadcn.com) | — | 접근성 기반 UI 컴포넌트 |
-| [Lucide React](https://lucide.dev) | 0.577 | 아이콘 시스템 |
+| 기술                                    | 버전  | 역할                    |
+| --------------------------------------- | ----- | ----------------------- |
+| [Tailwind CSS](https://tailwindcss.com) | 4.0   | 유틸리티 기반 스타일링  |
+| [shadcn/ui](https://ui.shadcn.com)      | —     | 접근성 기반 UI 컴포넌트 |
+| [Lucide React](https://lucide.dev)      | 0.577 | 아이콘 시스템           |
 
 ### 상태 관리 & 데이터
 
-| 기술 | 버전 | 역할 |
-|------|------|------|
-| [Zustand](https://zustand-demo.pmnd.rs) | 5.0 | 글로벌 상태 관리 |
-| [Lightweight Charts](https://tradingview.github.io/lightweight-charts/) | 5.1 | 고성능 금융 차트 |
-| [ECharts](https://echarts.apache.org) | 6.0 | 트리맵 시각화 |
-| [Decimal.js](https://mikemcl.github.io/decimal.js/) | 10.6 | 부동소수점 정밀도 계산 |
+| 기술                                                                    | 버전 | 역할                   |
+| ----------------------------------------------------------------------- | ---- | ---------------------- |
+| [Zustand](https://zustand-demo.pmnd.rs)                                 | 5.0  | 글로벌 상태 관리       |
+| [Lightweight Charts](https://tradingview.github.io/lightweight-charts/) | 5.1  | 고성능 금융 차트       |
+| [ECharts](https://echarts.apache.org)                                   | 6.0  | 트리맵 시각화          |
+| [Decimal.js](https://mikemcl.github.io/decimal.js/)                     | 10.6 | 부동소수점 정밀도 계산 |
 
 ### 외부 API / 데이터 소스
 
-| API | 역할 | 인증 |
-|-----|------|------|
-| [CoinGecko](https://www.coingecko.com/en/api) | 시장 데이터, 시가총액, 가격 변동 | 무료 퍼블릭 |
-| [Binance WebSocket](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams) | 실시간 캔들스틱 스트리밍 | 공개 스트림 |
-| [CryptoPanic](https://cryptopanic.com/developers/api/) | 암호화폐 뉴스 피드 | 무료 퍼블릭 |
-| [Google Translate](https://translate.googleapis.com) | 뉴스 번역 | 무료 엔드포인트 |
+| API                                                                                               | 역할                             | 인증            |
+| ------------------------------------------------------------------------------------------------- | -------------------------------- | --------------- |
+| [CoinGecko](https://www.coingecko.com/en/api)                                                     | 시장 데이터, 시가총액, 가격 변동 | 무료 퍼블릭     |
+| [Binance WebSocket](https://developers.binance.com/docs/binance-spot-api-docs/web-socket-streams) | 실시간 캔들스틱 스트리밍         | 공개 스트림     |
+| [CryptoPanic](https://cryptopanic.com/developers/api/)                                            | 암호화폐 뉴스 피드               | 무료 퍼블릭     |
+| [Google Translate](https://translate.googleapis.com)                                              | 뉴스 번역                        | 무료 엔드포인트 |
 
 ---
 
@@ -210,29 +212,29 @@ finscope/
 
 ### 데이터 패칭
 
-| 훅 | 역할 | 주요 특징 |
-|----|------|----------|
-| `useMarketData` | CoinGecko 시장 데이터 + 글로벌 통계 병렬 패칭 | 자동 폴링 (기본 60초), fetcher 주입 가능 |
-| `useCandleLoader` | 캔들 초기 로드 + 스크롤 시 과거 데이터 lazy-load | 중복 요청 방지, fetcher 주입 가능 |
-| `useNewsFeed` | 암호화폐 뉴스 패칭 + 필터링 (hot/rising/bullish/bearish) | 자동 갱신 (120초), 수동 refresh 지원 |
-| `useWebSocket` | Binance WebSocket 실시간 캔들 스트리밍 | `useWebSocketCore` (순수) + 스토어 연동 래퍼 분리, socketFactory 주입 |
+| 훅                | 역할                                                     | 주요 특징                                                             |
+| ----------------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
+| `useMarketData`   | CoinGecko 시장 데이터 + 글로벌 통계 병렬 패칭            | 자동 폴링 (기본 60초), fetcher 주입 가능                              |
+| `useCandleLoader` | 캔들 초기 로드 + 스크롤 시 과거 데이터 lazy-load         | 중복 요청 방지, fetcher 주입 가능                                     |
+| `useNewsFeed`     | 암호화폐 뉴스 패칭 + 필터링 (hot/rising/bullish/bearish) | 자동 갱신 (120초), 수동 refresh 지원                                  |
+| `useWebSocket`    | Binance WebSocket 실시간 캔들 스트리밍                   | `useWebSocketCore` (순수) + 스토어 연동 래퍼 분리, socketFactory 주입 |
 
 ### 데이터 가공
 
-| 훅 | 역할 | 주요 특징 |
-|----|------|----------|
-| `useIndicators` | 캔들 데이터 → SMA/EMA/RSI/MACD/BB 시리즈 빌드 | 순수 함수 `buildIndicatorSeries` 추출 |
-| `usePriceDisplay` | 캔들 데이터 → 가격 변동액/변동률 계산 | 순수 함수 `computePriceDisplay` 추출 |
-| `useMarketStats` | 코인 목록 → Top 3 상승/하락 종목 | 순수 함수 `computeMarketStats` 추출 |
-| `useTickerFilter` | 코인 목록 + 검색어 → 필터링 결과 (최대 50개) | 순수 함수 `filterCoins` 추출 |
+| 훅                | 역할                                          | 주요 특징                             |
+| ----------------- | --------------------------------------------- | ------------------------------------- |
+| `useIndicators`   | 캔들 데이터 → SMA/EMA/RSI/MACD/BB 시리즈 빌드 | 순수 함수 `buildIndicatorSeries` 추출 |
+| `usePriceDisplay` | 캔들 데이터 → 가격 변동액/변동률 계산         | 순수 함수 `computePriceDisplay` 추출  |
+| `useMarketStats`  | 코인 목록 → Top 3 상승/하락 종목              | 순수 함수 `computeMarketStats` 추출   |
+| `useTickerFilter` | 코인 목록 + 검색어 → 필터링 결과 (최대 50개)  | 순수 함수 `filterCoins` 추출          |
 
 ### UI / 유틸리티
 
-| 훅 | 역할 | 주요 특징 |
-|----|------|----------|
-| `useTranslate` | 텍스트 번역 + 캐싱 + 토글 | 개별 항목별 로딩 상태 관리 |
-| `useGridDrag` | 그리드 아이템 드래그 (포인터 이벤트 기반) | RAFified 이동, 그리드 스냅, 포인터 캡처 |
-| `useGridResize` | 그리드 아이템 8방향 리사이즈 | RAFified 이동, 그리드 제약, 포인터 캡처 |
+| 훅              | 역할                                      | 주요 특징                               |
+| --------------- | ----------------------------------------- | --------------------------------------- |
+| `useTranslate`  | 텍스트 번역 + 캐싱 + 토글                 | 개별 항목별 로딩 상태 관리              |
+| `useGridDrag`   | 그리드 아이템 드래그 (포인터 이벤트 기반) | RAFified 이동, 그리드 스냅, 포인터 캡처 |
+| `useGridResize` | 그리드 아이템 8방향 리사이즈              | RAFified 이동, 그리드 제약, 포인터 캡처 |
 
 ### 설계 원칙
 
@@ -270,33 +272,33 @@ finscope/
 
 ## 기술적 보조지표
 
-| 지표 | 유형 | 주요 파라미터 |
-|------|------|-------------|
-| **SMA** — 단순이동평균 | 추세 | 기간 (period) |
-| **EMA** — 지수이동평균 | 추세 | 기간 (period) |
-| **RSI** — 상대강도지수 | 모멘텀 | 기간, 과매수/과매도 레벨 |
-| **MACD** | 모멘텀 | fast, slow, signal 기간 |
-| **Bollinger Bands** — 볼린저 밴드 | 변동성 | 기간, 표준편차 배수 |
+| 지표                              | 유형   | 주요 파라미터            |
+| --------------------------------- | ------ | ------------------------ |
+| **SMA** — 단순이동평균            | 추세   | 기간 (period)            |
+| **EMA** — 지수이동평균            | 추세   | 기간 (period)            |
+| **RSI** — 상대강도지수            | 모멘텀 | 기간, 과매수/과매도 레벨 |
+| **MACD**                          | 모멘텀 | fast, slow, signal 기간  |
+| **Bollinger Bands** — 볼린저 밴드 | 변동성 | 기간, 표준편차 배수      |
 
 ---
 
 ## 워크스페이스 프리셋
 
-| 프리셋 | 구성 |
-|--------|------|
-| **Trading** | 대형 캔들스틱 차트 중심 + 지표 패널 |
+| 프리셋       | 구성                                  |
+| ------------ | ------------------------------------- |
+| **Trading**  | 대형 캔들스틱 차트 중심 + 지표 패널   |
 | **Overview** | 차트 + 티커 리스트 + 시장 통계 균형형 |
-| **Analysis** | 트리맵 + 뉴스 + 다중 지표 분석형 |
+| **Analysis** | 트리맵 + 뉴스 + 다중 지표 분석형      |
 
 ---
 
 ## 반응형 지원
 
-| 환경 | 레이아웃 |
-|------|---------|
-| 데스크탑 (1280px+) | 사이드바 + 헤더 + 32컬럼 그리드 |
-| 태블릿 (768px~) | 사이드바 축소 + 적응형 그리드 |
-| 모바일 (~767px) | 하단 탭 내비게이션 + 단일 컬럼 스택 |
+| 환경               | 레이아웃                            |
+| ------------------ | ----------------------------------- |
+| 데스크탑 (1280px+) | 사이드바 + 헤더 + 32컬럼 그리드     |
+| 태블릿 (768px~)    | 사이드바 축소 + 적응형 그리드       |
+| 모바일 (~767px)    | 하단 탭 내비게이션 + 단일 컬럼 스택 |
 
 ---
 
@@ -326,21 +328,23 @@ npm start
 
 ### 환경 변수
 
-`.env.example`을 복사하여 `.env.local`을 생성합니다:
+기본값은 `.env`에 커밋되어 있어 별도 설정 없이 바로 실행 가능합니다.
+엔드포인트를 변경하려면 `.env.local`을 생성하여 오버라이드합니다:
 
 ```bash
-cp .env.example .env.local
+cp .env .env.local
+# .env.local에서 필요한 값만 수정
 ```
 
-| 변수명 | 기본값 | 설명 |
-|--------|--------|------|
-| `NEXT_PUBLIC_COINGECKO_BASE_URL` | `https://api.coingecko.com/api/v3` | CoinGecko REST API |
-| `NEXT_PUBLIC_BINANCE_REST_BASE_URL` | `https://api.binance.com/api/v3` | Binance REST API (Kline) |
-| `NEXT_PUBLIC_BINANCE_WS_BASE_URL` | `wss://stream.binance.com:9443/ws` | Binance WebSocket 스트림 |
-| `NEXT_PUBLIC_CRYPTOPANIC_BASE_URL` | `https://cryptopanic.com/api/free/v1` | CryptoPanic 뉴스 API |
-| `NEXT_PUBLIC_TRANSLATE_BASE_URL` | `https://translate.googleapis.com` | Google Translate API |
+| 변수명                              | 기본값                                | 설명                     |
+| ----------------------------------- | ------------------------------------- | ------------------------ |
+| `NEXT_PUBLIC_COINGECKO_BASE_URL`    | `https://api.coingecko.com/api/v3`    | CoinGecko REST API       |
+| `NEXT_PUBLIC_BINANCE_REST_BASE_URL` | `https://api.binance.com/api/v3`      | Binance REST API (Kline) |
+| `NEXT_PUBLIC_BINANCE_WS_BASE_URL`   | `wss://stream.binance.com:9443/ws`    | Binance WebSocket 스트림 |
+| `NEXT_PUBLIC_CRYPTOPANIC_BASE_URL`  | `https://cryptopanic.com/api/free/v1` | CryptoPanic 뉴스 API     |
+| `NEXT_PUBLIC_TRANSLATE_BASE_URL`    | `https://translate.googleapis.com`    | Google Translate API     |
 
-> 모든 API가 무료 퍼블릭 엔드포인트를 사용하므로 `.env.local` 없이도 기본값으로 동작합니다.
+> `.env`는 git에 커밋됩니다 (공개 엔드포인트만 포함). 비밀 키는 반드시 `.env.local`에 넣으세요.
 
 ---
 
